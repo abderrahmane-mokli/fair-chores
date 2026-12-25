@@ -1,43 +1,43 @@
-# Fair Chores
+# Fair Chores 🧹
 
-A responsive, local-only chore planner for 2–4 people. The TypeScript app uses Vite and stores household data in the browser.
+Fair Chores helps 2 to 4 people share chores without arguing so much.
 
-## Install and run
+**Try it:** https://abderrahmane-mokli.github.io/fair-chores/
 
-Use Node.js 22.18 or later.
+## How it works
 
-```sh
-npm ci
-npm run dev
-```
+1. Type everyone's names.
+2. List the chores (up to 30).
+3. Each person secretly puts the chores in order, from "yuck, the worst!" to "that's okay".
+4. The app gives everyone a random number.
+5. People "take turns" picking chores. The app does this for you, and on each turn you get the chore you dislike **least** out of what's left.
 
-Open the URL printed by Vite. Enter names and one chore per line, repeating lines for recurring chores. Pass the device to each person to rank chores from most to least disliked. Results show assignments and the picking order. New week retains rankings for review and reshuffles numbers. Editing names clears rankings and numbers. Editing chores resets rankings.
+## Why is the turn order strange?
 
-Anyone using the device may be able to view saved rankings in browser storage.
+If you just go 1, 2, 1, 2, someone can end up with a much worse pile. So the app uses a special order that comes from a math research paper.
 
-## Test and build
+## How fair is it?
 
-```sh
-npm test
-npm run build
-npm run preview
-```
+Imagine **you** cut all the chores into piles, one per person, as evenly as you can. The biggest pile is your "fair share".
 
-The build produces `dist/` for hosting and `docs/index.html` as a standalone copy. Allocation lives in `src/allocation.ts`. Tests cover the supplied sequences, complete assignment, name validation and randomized integer-cost fairness checks using brute-force fair shares.
+Even in the unluckiest case, your chores won't be harder than:
 
-## Deploy to GitHub Pages
+| People | At most |
+|---|---|
+| 2 | about 1.33 fair shares |
+| 3 | 1.4 fair shares |
+| 4 | about 1.44 fair shares |
 
-1. Push this repository to GitHub with the workflow in `.github/workflows/pages.yml`.
-2. In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. If Pages previously used a branch or folder, change this setting once.
-3. Push to `main` or run **Deploy Fair Chores** from the Actions tab. The workflow tests, builds and deploys `dist/`.
-4. Open the URL shown in the deployment or Pages settings. The relative Vite base supports repository subpaths and custom domains.
+This assumes everyone should do an equal share, and that chore effort adds up. It doesn't promise that everyone will *feel* happy.
 
-The repository must have Pages and Actions available. The deployment uses the same Pages URL for the same repository once the new workflow finishes.
+## Where is my data?
 
-## Fairness
+It's saved in your browser, on your device. Other people using the same device may be able to see it.
 
-The allocator repeats the supplied block, takes the first *m* digits, reverses them and gives each picker their least disliked remaining chore. Indices distinguish repeated chore names.
+## Run it on your computer
 
-The worst-case bounds are 4/3, 7/5 and 49/34 for two, three and four people. Each compares a person’s assigned effort with their own smallest possible heaviest pile when all chores are divided into equally responsible shares. This assumes additive effort. Rankings alone cannot measure effort, and people may feel differently about the result.
+Download `index.html` and open it in your web browser.
 
-Source — Lin, Sun, Wu, [Optimal Picking Sequences for Chores](https://arxiv.org/abs/2612.41215), preprint.
+## The math
+
+Zehan Lin, Ankang Sun and Xiaowei Wu, [Optimal Picking Sequences for Chores](https://arxiv.org/abs/2612.41215). It is a preprint, which means other experts may not have checked it yet.
